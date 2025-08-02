@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Background Colors */
+    --color-background: #FEFEFE; /* Clean canvas for food photography */
+    --color-surface: #F8F9FA; /* Subtle card elevation without distraction */
+    --color-card: #FFFFFF; /* white */
+    --color-card-foreground: #2C3E50; /* sophisticated-charcoal */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #2C3E50; /* sophisticated-charcoal */
+    --color-muted: #F8F9FA; /* gray-50 */
+    --color-muted-foreground: #6C757D; /* gray-500 */
+
+    /* Text Colors */
+    --color-foreground: #2C3E50; /* Extended reading comfort and authority */
+    --color-text-secondary: #6C757D; /* Clear hierarchy without harsh contrast */
+
+    /* Interactive Colors */
+    --color-primary: #FF6B35; /* Appetite stimulation for primary actions */
+    --color-primary-foreground: #FFFFFF; /* white */
+    --color-secondary: #2C3E50; /* Sophisticated depth for premium context */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    --color-accent: #F39C12; /* Discovery highlights and special offers */
+    --color-accent-foreground: #FFFFFF; /* white */
+
+    /* Status Colors */
+    --color-success: #27AE60; /* Order confirmation and positive feedback */
+    --color-success-foreground: #FFFFFF; /* white */
+    --color-warning: #F1C40F; /* Delivery timing and availability alerts */
+    --color-warning-foreground: #2C3E50; /* sophisticated-charcoal */
+    --color-error: #E74C3C; /* Helpful problem resolution without alarm */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #E74C3C; /* red-600 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+
+    /* Form Elements */
+    --color-border: #E9ECEF; /* gray-200 */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #FF6B35; /* orange-500 */
+
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-accent {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .appetite-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero-gradient {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), transparent);
+  }
+
+  .card-hover {
+    transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+  }
+
+  .appetite-transition {
+    transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .pulse-gentle {
+    animation: pulse-gentle 2s infinite;
+  }
+
+  @keyframes pulse-gentle {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  .slide-in-right {
+    animation: slide-in-right 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .ken-burns {
+    animation: ken-burns 8s ease-out infinite alternate;
+  }
+
+  @keyframes ken-burns {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.1);
+    }
+  }
+}
